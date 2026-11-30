@@ -63,6 +63,7 @@
       <div class="hidden items-center gap-8 md:flex">
         <a href="#tentang" class="text-sm font-medium text-ink/70 hover:text-ink dark:text-white/70 dark:hover:text-white">Tentang</a>
         <a href="#perjalanan" class="text-sm font-medium text-ink/70 hover:text-ink dark:text-white/70 dark:hover:text-white">Pendidikan</a>
+        <a href="#proyek" class="text-sm font-medium text-ink/70 hover:text-ink dark:text-white/70 dark:hover:text-white">Proyek</a>
         <a href="#minat" class="text-sm font-medium text-ink/70 hover:text-ink dark:text-white/70 dark:hover:text-white">Minat</a>
       </div>
 
@@ -81,6 +82,7 @@
     <div id="mobile-menu" x-show="menuOpen" x-cloak class="mx-auto mt-2 max-w-6xl rounded-2xl border border-black/10 bg-paper p-4 shadow-xl md:hidden dark:border-white/10 dark:bg-[#181818]">
       <a href="#tentang" @click="menuOpen=false" class="block rounded-lg px-3 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10">Tentang</a>
       <a href="#perjalanan" @click="menuOpen=false" class="block rounded-lg px-3 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10">Pendidikan</a>
+      <a href="#proyek" @click="menuOpen=false" class="block rounded-lg px-3 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10">Proyek</a>
       <a href="#minat" @click="menuOpen=false" class="block rounded-lg px-3 py-3 font-medium hover:bg-black/5 dark:hover:bg-white/10">Minat</a>
     </div>
   </header>
@@ -171,6 +173,27 @@
             <div class="p-4"><p class="text-sm text-ink/50 dark:text-white/50">Perguruan Tinggi</p><h3 class="mt-1 text-xl font-semibold">Universitas Hindu Negeri I Gusti Bagus Sugriwa Denpasar</h3><p class="mt-2 text-sm text-ink/60 dark:text-white/60">Program Studi Informatika, semester 5</p></div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="proyek" class="border-t border-ink/10 px-6 py-24 dark:border-white/10">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-10 max-w-2xl">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.18em] text-moss dark:text-[#a8bb8f]">Proyek</p>
+          <h2 class="reveal mt-3 text-4xl font-semibold">Yang sedang dibangun</h2>
+        </div>
+
+        <article class="reveal max-w-3xl rounded-2xl bg-moss p-6 text-white sm:p-8">
+          <p class="text-sm font-medium text-white/70">Proyek Kelompok 2</p>
+          <h3 class="mt-2 text-2xl font-semibold">CRUD Tugas Ananda</h3>
+          <p class="mt-3 max-w-xl leading-7 text-white/80">
+            Kelola tugas kuliah, mata kuliah, tenggat, dan status pengerjaan.
+          </p>
+          <a href="{{ route('ananda.index', ['menu' => 'daftar-tugas']) }}"
+             class="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-saffron active:translate-y-px">
+            Buka CRUD Tugas Ananda
+          </a>
+        </article>
       </div>
     </section>
 
