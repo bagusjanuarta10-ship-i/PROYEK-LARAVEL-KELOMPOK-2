@@ -14,15 +14,20 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('Buka Profil Gusnan')
+            ->assertSee('href="/gusnan"', false)
+            ->assertDontSee('Buka CRUD Tugas Kuliah Ananda');
     }
 
-    public function test_gusnan_portfolio_links_to_ananda_task_crud(): void
+    public function test_gusnan_portfolio_links_to_its_task_crud_project(): void
     {
         $this->get(route('gusnan.index'))
             ->assertOk()
             ->assertSee('id="proyek"', false)
-            ->assertSee('Buka CRUD Tugas Ananda')
+            ->assertSee('CRUD Tugas Gusnan')
+            ->assertSee('Buka CRUD Tugas Gusnan')
+            ->assertDontSee('Buka CRUD Tugas Ananda')
             ->assertSee(route('ananda.index', ['menu' => 'daftar-tugas']), false);
     }
 }
