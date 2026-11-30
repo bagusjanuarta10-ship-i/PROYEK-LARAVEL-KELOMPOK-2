@@ -185,13 +185,13 @@
 
         <article class="reveal max-w-3xl rounded-2xl bg-moss p-6 text-white sm:p-8">
           <p class="text-sm font-medium text-white/70">Proyek Kelompok 2</p>
-          <h3 class="mt-2 text-2xl font-semibold">CRUD Tugas Ananda</h3>
+          <h3 class="mt-2 text-2xl font-semibold">CRUD Tugas Gusnan</h3>
           <p class="mt-3 max-w-xl leading-7 text-white/80">
             Kelola tugas kuliah, mata kuliah, tenggat, dan status pengerjaan.
           </p>
           <a href="{{ route('ananda.index', ['menu' => 'daftar-tugas']) }}"
              class="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-saffron active:translate-y-px">
-            Buka CRUD Tugas Ananda
+            Buka CRUD Tugas Gusnan
           </a>
         </article>
       </div>

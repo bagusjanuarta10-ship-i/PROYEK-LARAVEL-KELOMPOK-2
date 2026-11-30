@@ -28,10 +28,6 @@
                    class="inline-flex justify-center rounded-lg border border-slate-300 px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100">
                     Buka Profil Gusade
                 </a>
-                <a href="{{ route('ananda.index') }}"
-                   class="inline-flex justify-center rounded-lg border border-slate-300 px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100">
-                    Buka CRUD Tugas Kuliah Ananda
-                </a>
             </div>
         </section>
     </main>
