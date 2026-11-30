@@ -16,4 +16,13 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_gusnan_portfolio_links_to_ananda_task_crud(): void
+    {
+        $this->get(route('gusnan.index'))
+            ->assertOk()
+            ->assertSee('id="proyek"', false)
+            ->assertSee('Buka CRUD Tugas Ananda')
+            ->assertSee(route('ananda.index', ['menu' => 'daftar-tugas']), false);
+    }
 }

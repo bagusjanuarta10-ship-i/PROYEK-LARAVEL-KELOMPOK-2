@@ -5,6 +5,7 @@ use App\Http\Controllers\GusnanController;
 use App\Http\Controllers\BagusController;
 use App\Http\Controllers\WisnuController;
 use App\Http\Controllers\GusadeController;
+use App\Http\Controllers\AnandaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -15,6 +16,13 @@ Route::get('/bagus', [BagusController::class, 'index'])->name('bagus.index');
 Route::post('/bagus/notes', [BagusController::class, 'store'])->name('bagus.store');
 Route::put('/bagus/notes/{note}', [BagusController::class, 'update'])->name('bagus.update');
 Route::delete('/bagus/notes/{note}', [BagusController::class, 'destroy'])->name('bagus.destroy');
+
+// Route CRUD Tugas Kuliah I Putu Agus Ananda Guna Prasetya
+Route::get('/ananda', [AnandaController::class, 'index'])->name('ananda.index');
+Route::post('/ananda/tasks', [AnandaController::class, 'store'])->name('ananda.store');
+Route::get('/ananda/tasks/{task}/edit', [AnandaController::class, 'edit'])->name('ananda.edit');
+Route::put('/ananda/tasks/{task}', [AnandaController::class, 'update'])->name('ananda.update');
+Route::delete('/ananda/tasks/{task}', [AnandaController::class, 'destroy'])->name('ananda.destroy');
 
 // Route Anggota Kelompok Lain
 Route::get('/wisnu', [WisnuController::class, 'index'])->name('wisnu.index');
