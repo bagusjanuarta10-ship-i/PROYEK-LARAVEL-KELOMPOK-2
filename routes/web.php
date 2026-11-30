@@ -31,6 +31,11 @@ Route::post('/wisnu/quotes', [WisnuController::class, 'store'])->name('wisnu.sto
 Route::put('/wisnu/quotes/{quote}', [WisnuController::class, 'update'])->name('wisnu.update');
 Route::delete('/wisnu/quotes/{quote}', [WisnuController::class, 'destroy'])->name('wisnu.destroy');
 
+// Route CRUD Halaman Gusade
+Route::get('/gusade', [GusadeController::class, 'index'])->name('gusade.index');
+Route::post('/gusade', [GusadeController::class, 'store'])->name('gusade.store');
+Route::put('/gusade/{id}', [GusadeController::class, 'update'])->name('gusade.update');
+Route::delete('/gusade/{id}', [GusadeController::class, 'destroy'])->name('gusade.destroy');
 // Route Anggota Kelompok Lain
 Route::get('/gusnan', [GusnanController::class, 'index'])->name('gusnan.index');
 Route::get('/gusade', [GusadeController::class, 'index'])->name('gusade.index');
