@@ -1,125 +1,271 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Halaman Wisnu & Rachel ✨</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Quicksand', sans-serif;
-        }
-        h1, h2 {
-            font-family: 'Fredoka', sans-serif;
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(3deg); }
-        }
-        @keyframes floatReverse {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(10px) rotate(-5deg); }
-        }
-        .animate-float {
-            animation: floatSlow 4s ease-in-out infinite;
-        }
-        .animate-float-delay {
-            animation: floatReverse 5s ease-in-out infinite;
-        }
-    </style>
-</head>
-<body class="relative min-h-screen overflow-x-hidden bg-gradient-to-br from-pink-100 via-rose-50 to-fuchsia-100 text-rose-950">
+@extends('layouts.wisnu_layout')
 
-    <!-- Dekorasi Latar Pastel -->
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-        <div class="absolute -top-16 -left-16 h-64 w-64 rounded-full bg-pink-300/40 blur-3xl"></div>
-        <div class="absolute -bottom-20 -right-16 h-72 w-72 rounded-full bg-fuchsia-300/40 blur-3xl"></div>
-        <div class="absolute top-1/4 right-12 hidden text-4xl opacity-80 sm:block animate-float">🌸</div>
-        <div class="absolute bottom-1/4 left-12 hidden text-3xl opacity-80 sm:block animate-float-delay">✨</div>
-        <div class="absolute top-20 left-1/4 hidden text-2xl opacity-70 md:block animate-float-delay">🎀</div>
-        <div class="absolute bottom-16 right-1/4 hidden text-3xl opacity-75 md:block animate-float">🌷</div>
-    </div>
+@section('title', 'Halaman Wisnu & Rachel // Koleksi Kata-Kata')
 
-    <!-- Konten Utama -->
-    <main class="relative z-10 flex min-h-screen items-center justify-center px-5 py-10">
-        <section class="w-full max-w-lg rounded-[2rem] border-2 border-pink-200/80 bg-white/85 p-8 text-center shadow-[0_20px_50px_rgba(244,114,182,0.22)] backdrop-blur-md sm:p-10">
-            
-            <!-- Badge Atas -->
-            <div class="inline-flex items-center gap-2 rounded-full bg-pink-100 px-4 py-1.5 text-sm font-bold text-pink-600 shadow-sm">
-                <span>🌸</span>
-                <span>Welcome to My Space</span>
-                <span>✨</span>
-            </div>
+@section('content')
+<main class="relative z-10 mx-auto max-w-3xl space-y-6">
 
-            <!-- Bingkai Foto Profil -->
-            <div class="mx-auto mt-6 h-36 w-36 rounded-full bg-gradient-to-tr from-pink-400 via-rose-300 to-fuchsia-300 p-1.5 shadow-lg shadow-pink-200 animate-float">
-                <img src="{{ asset('rachel.jpeg') }}"
-                     alt="Foto Rachel"
-                     onerror="this.src='https://ui-avatars.com/api/?name=Rachel&background=fce7f3&color=db2777&size=256'"
-                     class="h-full w-full rounded-full bg-pink-50 object-cover">
-            </div>
+    <!-- Notifikasi Sukses / Error -->
+    @if (session('success'))
+        <div class="flex items-center justify-between rounded-2xl border border-pink-300 bg-white/95 px-5 py-3.5 text-sm font-semibold text-pink-600 shadow-sm">
+            <span>💖 {{ session('success') }}</span>
+            <button onclick="this.parentElement.remove()" class="cursor-pointer font-bold text-pink-400 hover:text-pink-600">✕</button>
+        </div>
+    @endif
 
-            <!-- Nama Rachel & Judul -->
-            <div class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-rose-100/80 px-4 py-1 text-sm font-bold text-rose-500">
-                <span>🎀</span>
-                <span>Rachel</span>
-                <span>💖</span>
-            </div>
+    @if ($errors->any())
+        <div class="rounded-2xl border border-rose-300 bg-rose-50 px-5 py-3.5 text-sm text-rose-600">
+            <ul class="list-disc pl-5 space-y-1">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-            <h1 class="mt-3 text-3xl font-bold tracking-wide text-pink-600 sm:text-4xl">
-                Halo, Ini Halaman Wisnu & Rachel!
-            </h1>
-            <p class="mt-3 text-base leading-relaxed font-semibold text-rose-700/80">
-                Halaman ini dibuat menggunakan <span class="rounded-md bg-pink-100 px-2 py-0.5 text-pink-600">WisnuController</span> 
-                dan view <span class="rounded-md bg-pink-100 px-2 py-0.5 text-pink-600">wisnu.blade.php</span> di Laravel.
+    <!-- Kartu Profil Utama -->
+    <section class="rounded-[2rem] border border-pink-100 bg-white/95 p-7 text-center shadow-xl shadow-pink-200/40 sm:p-9">
+        <div class="mx-auto mb-3 h-28 w-28 overflow-hidden rounded-full border-4 border-pink-400 p-1 shadow-md">
+            <img src="{{ asset('rachel.jpeg') }}"
+                 alt="Foto Rachel"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Rachel&background=fce7f3&color=db2777&size=256'"
+                 class="h-full w-full rounded-full bg-pink-50 object-cover">
+        </div>
+
+        <div class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3.5 py-1 text-xs font-bold text-pink-600">
+            <span>🎀 Rachel 💖</span>
+        </div>
+
+        <h1 class="font-cute text-3xl font-bold text-[#d81b60] sm:text-4xl">
+            Halo, Ini Halaman Wisnu &amp; Rachel!
+        </h1>
+
+        <p class="mt-2 text-sm text-gray-500">
+            Halaman ini dibuat menggunakan
+            <code class="rounded bg-pink-50 px-1.5 py-0.5 text-xs font-bold text-pink-600">WisnuController</code>
+            dan view
+            <code class="rounded bg-pink-50 px-1.5 py-0.5 text-xs font-bold text-pink-600">wisnu.blade.php</code>
+            di Laravel.
+        </p>
+
+        <!-- Badge Info -->
+        <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs font-bold">
+            <span class="rounded-full bg-pink-50 px-3 py-1 text-pink-600">💖 Kelompok 2</span>
+            <span class="rounded-full bg-purple-50 px-3 py-1 text-purple-600">⚡ Laravel CRUD</span>
+            <span class="rounded-full bg-rose-50 px-3 py-1 text-rose-600">🌷 {{ $quotes->count() }} Kata-Kata</span>
+        </div>
+
+        <!-- Kotak Kata-Kata Acak (Terhubung dengan Data Database) -->
+        <div class="mt-5 rounded-2xl border border-pink-200 bg-pink-50/60 px-5 py-4">
+            <p id="moodQuote" class="text-sm font-semibold text-pink-700">
+                ✨ {{ $quotes->first()->kata_kata ?? 'Semoga harimu semanis permen kapas hari ini, Rachel!' }} ✨
             </p>
+        </div>
 
-            <!-- Label Mini -->
-            <div class="mt-6 flex flex-wrap justify-center gap-2 text-xs font-bold">
-                <span class="rounded-full border border-pink-200 bg-rose-50 px-3.5 py-1.5 text-pink-500">💖 Kelompok 2</span>
-                <span class="rounded-full border border-fuchsia-200 bg-fuchsia-50 px-3.5 py-1.5 text-fuchsia-500">⚡ Laravel</span>
-                <span class="rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1.5 text-rose-500">🌷 Good Vibes Only</span>
+        <!-- Tombol Aksi Utama -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="acakSemangat()"
+                    class="btn-pink cursor-pointer rounded-full px-6 py-3 text-sm font-bold text-white transition">
+                🌹 Kirim Semangat
+            </button>
+            <a href="/"
+               class="rounded-full border border-pink-200 bg-white px-6 py-3 text-sm font-bold text-pink-600 transition hover:bg-pink-50">
+                🏠 Kembali ke Beranda
+            </a>
+        </div>
+    </section>
+
+    <!-- Form Tambah Kata-Kata (CREATE) -->
+    <section class="rounded-[2rem] border border-pink-100 bg-white/95 p-6 shadow-lg shadow-pink-200/30 sm:p-8">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="font-cute text-xl font-bold text-[#d81b60]">💌 Tulis Kata-Kata Baru</h2>
+            <span class="rounded-full bg-pink-50 px-3 py-1 text-xs font-bold text-pink-500">CREATE</span>
+        </div>
+
+        <form action="{{ route('wisnu.store') }}" method="POST" class="space-y-4">
+            @csrf
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label class="mb-1 block text-xs font-bold uppercase text-pink-500">Dari / Pengirim</label>
+                    <input type="text" name="pengirim" value="{{ old('pengirim', 'Wisnu') }}" required
+                           placeholder="Contoh: Wisnu"
+                           class="w-full rounded-xl border border-pink-200 bg-pink-50/30 px-4 py-2.5 text-sm outline-none focus:border-pink-400 focus:bg-white">
+                </div>
+                <div>
+                    <label class="mb-1 block text-xs font-bold uppercase text-pink-500">Kategori / Vibe</label>
+                    <select name="kategori" required
+                            class="w-full rounded-xl border border-pink-200 bg-pink-50/30 px-4 py-2.5 text-sm outline-none focus:border-pink-400 focus:bg-white">
+                        <option value="Semangat">✨ Semangat</option>
+                        <option value="Romantis">💖 Romantis</option>
+                        <option value="Good Vibes">🌷 Good Vibes</option>
+                        <option value="Lucu">🎀 Lucu</option>
+                    </select>
+                </div>
             </div>
 
-            <!-- Pesan Ceria Interaktif -->
-            <div id="moodBox" class="mt-6 rounded-2xl border border-dashed border-pink-300 bg-pink-50/70 px-4 py-3 text-sm font-semibold text-pink-600 transition-all">
-                ✨ Semoga harimu semanis permen kapas hari ini, Rachel! ✨
+            <div>
+                <label class="mb-1 block text-xs font-bold uppercase text-pink-500">Isi Kata-Kata</label>
+                <textarea name="kata_kata" rows="3" required
+                          placeholder="Tulis kata-kata semangat atau pesan manis di sini..."
+                          class="w-full rounded-xl border border-pink-200 bg-pink-50/30 px-4 py-2.5 text-sm outline-none focus:border-pink-400 focus:bg-white">{{ old('kata_kata') }}</textarea>
             </div>
 
-            <!-- Tombol Aksi -->
-            <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <button onclick="gantiPesan()"
-                        class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 px-6 py-3 font-bold text-white shadow-md shadow-pink-300/60 transition hover:scale-105 hover:from-pink-600 hover:to-rose-500 active:scale-95">
-                    <span>💖</span> Kirim Semangat
+            <button type="submit"
+                    class="btn-pink w-full cursor-pointer rounded-full py-3 text-sm font-bold text-white transition">
+                + Simpan Kata-Kata ke Database
+            </button>
+        </form>
+    </section>
+
+    <!-- Daftar Koleksi Kata-Kata dari Database (READ, UPDATE, DELETE) -->
+    <section class="rounded-[2rem] border border-pink-100 bg-white/95 p-6 shadow-lg shadow-pink-200/30 sm:p-8">
+        <div class="mb-5 flex items-center justify-between">
+            <h2 class="font-cute text-xl font-bold text-[#d81b60]">📖 Koleksi Kata-Kata</h2>
+            <span class="text-xs font-bold text-gray-400">Total: {{ $quotes->count() }}</span>
+        </div>
+
+        <div class="space-y-4">
+            @forelse ($quotes as $quote)
+                <article class="rounded-2xl border border-pink-100 bg-pink-50/40 p-5 transition hover:border-pink-300">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="rounded-full bg-white px-3 py-0.5 text-xs font-bold text-pink-600 shadow-xs">
+                                {{ $quote->kategori }}
+                            </span>
+                            <span class="text-xs font-bold text-gray-500">oleh {{ $quote->pengirim }}</span>
+                        </div>
+                        <span class="text-[11px] font-semibold text-gray-400">
+                            {{ $quote->created_at->format('d M Y, H:i') }}
+                        </span>
+                    </div>
+
+                    <p class="mt-3 text-base font-semibold leading-relaxed text-[#4a2c3a] whitespace-pre-line">
+                        “{{ $quote->kata_kata }}”
+                    </p>
+
+                    <div class="mt-4 flex items-center justify-end gap-2 border-t border-pink-100 pt-3">
+                        <!-- Tombol Edit -->
+                        <button type="button"
+                                onclick="openEditModal(this)"
+                                data-url="{{ route('wisnu.update', $quote->id) }}"
+                                data-pengirim="{{ $quote->pengirim }}"
+                                data-kategori="{{ $quote->kategori }}"
+                                data-kata="{{ $quote->kata_kata }}"
+                                class="cursor-pointer rounded-full border border-pink-300 bg-white px-4 py-1.5 text-xs font-bold text-pink-600 transition hover:bg-pink-100">
+                            ✏️ Edit
+                        </button>
+
+                        <!-- Form Hapus -->
+                        <form action="{{ route('wisnu.destroy', $quote->id) }}" method="POST"
+                              onsubmit="return confirm('Yakin ingin menghapus kata-kata ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                    class="cursor-pointer rounded-full border border-rose-300 bg-white px-4 py-1.5 text-xs font-bold text-rose-500 transition hover:bg-rose-500 hover:text-white">
+                                🗑️ Hapus
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            @empty
+                <div class="rounded-2xl border border-dashed border-pink-200 py-10 text-center">
+                    <p class="text-sm font-semibold text-pink-400">Belum ada kata-kata tersimpan di database.</p>
+                    <p class="mt-1 text-xs text-gray-400">Yuk tulis kata-kata pertamamu lewat form di atas!</p>
+                </div>
+            @endforelse
+        </div>
+    </section>
+
+</main>
+
+<!-- Modal Pop-up Edit Kata-Kata (UPDATE) -->
+<div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pink-950/40 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-[2rem] border border-pink-100 bg-white p-6 shadow-2xl sm:p-7">
+        <div class="mb-4 flex items-center justify-between">
+            <h3 class="font-cute text-lg font-bold text-[#d81b60]">✏️ Edit Kata-Kata</h3>
+            <button onclick="closeEditModal()" class="cursor-pointer text-sm font-bold text-gray-400 hover:text-pink-600">✕</button>
+        </div>
+
+        <form id="editForm" method="POST" class="space-y-4">
+            @csrf
+            @method('PUT')
+
+            <div>
+                <label class="mb-1 block text-xs font-bold uppercase text-pink-500">Dari / Pengirim</label>
+                <input type="text" id="editPengirim" name="pengirim" required
+                       class="w-full rounded-xl border border-pink-200 px-4 py-2.5 text-sm outline-none focus:border-pink-400">
+            </div>
+
+            <div>
+                <label class="mb-1 block text-xs font-bold uppercase text-pink-500">Kategori / Vibe</label>
+                <select id="editKategori" name="kategori" required
+                        class="w-full rounded-xl border border-pink-200 px-4 py-2.5 text-sm outline-none focus:border-pink-400">
+                    <option value="Semangat">✨ Semangat</option>
+                    <option value="Romantis">💖 Romantis</option>
+                    <option value="Good Vibes">🌷 Good Vibes</option>
+                    <option value="Lucu">🎀 Lucu</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="mb-1 block text-xs font-bold uppercase text-pink-500">Isi Kata-Kata</label>
+                <textarea id="editKata" name="kata_kata" rows="3" required
+                          class="w-full rounded-xl border border-pink-200 px-4 py-2.5 text-sm outline-none focus:border-pink-400"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditModal()"
+                        class="cursor-pointer rounded-full border border-pink-200 px-5 py-2 text-xs font-bold text-gray-500 hover:bg-pink-50">
+                    Batal
                 </button>
-                <a href="/"
-                   class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-pink-200 bg-white px-6 py-3 font-bold text-pink-500 transition hover:scale-105 hover:bg-pink-50 active:scale-95">
-                    <span>🏠</span> Kembali ke Beranda
-                </a>
+                <button type="submit"
+                        class="btn-pink cursor-pointer rounded-full px-6 py-2 text-xs font-bold text-white">
+                    Simpan Perubahan
+                </button>
             </div>
-        </section>
-    </main>
+        </form>
+    </div>
+</div>
+@endsection
 
-    <script>
-        const pesanCeria = [
-            "✨ Semoga harimu semanis permen kapas hari ini, Rachel! ✨",
-            "🌸 Tetap semangat ngoding, kamu hebat banget! 🌸",
-            "💖 Jangan lupa senyum dan minum air putih ya! 💖",
-            "🎀 Hari yang cerah untuk proyek Laravel Kelompok 2! 🎀",
-            "🌷 You're doing amazing, keep shining! 🌷"
-        ];
-        let indexPesan = 0;
+@push('scripts')
+<script>
+    const dbQuotes = @json($quotes->pluck('kata_kata'));
+    const fallbackQuotes = [
+        'Semoga harimu semanis permen kapas hari ini, Rachel!',
+        'Jangan lupa senyum hari ini, semangat terus ya!',
+        'Kamu hebat, satu langkah kecil hari ini tetap berarti!'
+    ];
 
-        function gantiPesan() {
-            indexPesan = (indexPesan + 1) % pesanCeria.length;
-            const box = document.getElementById('moodBox');
-            box.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                box.textContent = pesanCeria[indexPesan];
-                box.style.transform = 'scale(1)';
-            }, 120);
+    let lastIndex = 0;
+
+    function acakSemangat() {
+        const sumber = dbQuotes.length > 0 ? dbQuotes : fallbackQuotes;
+        let idx = Math.floor(Math.random() * sumber.length);
+
+        if (sumber.length > 1 && idx === lastIndex) {
+            idx = (idx + 1) % sumber.length;
         }
-    </script>
-</body>
-</html>
+        lastIndex = idx;
+
+        document.getElementById('moodQuote').textContent = '✨ ' + sumber[idx] + ' ✨';
+    }
+
+    function openEditModal(button) {
+        document.getElementById('editForm').action = button.dataset.url;
+        document.getElementById('editPengirim').value = button.dataset.pengirim;
+        document.getElementById('editKategori').value = button.dataset.kategori;
+        document.getElementById('editKata').value = button.dataset.kata;
+
+        const modal = document.getElementById('editModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+        const modal = document.getElementById('editModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+</script>
+@endpush

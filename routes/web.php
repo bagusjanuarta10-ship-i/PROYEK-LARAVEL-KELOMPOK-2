@@ -24,7 +24,13 @@ Route::get('/ananda/tasks/{task}/edit', [AnandaController::class, 'edit'])->name
 Route::put('/ananda/tasks/{task}', [AnandaController::class, 'update'])->name('ananda.update');
 Route::delete('/ananda/tasks/{task}', [AnandaController::class, 'destroy'])->name('ananda.destroy');
 
-// Route Anggota Kelompok Lain
+
+// Route CRUD Halaman Wisnu
 Route::get('/wisnu', [WisnuController::class, 'index'])->name('wisnu.index');
+Route::post('/wisnu/quotes', [WisnuController::class, 'store'])->name('wisnu.store');
+Route::put('/wisnu/quotes/{quote}', [WisnuController::class, 'update'])->name('wisnu.update');
+Route::delete('/wisnu/quotes/{quote}', [WisnuController::class, 'destroy'])->name('wisnu.destroy');
+
+// Route Anggota Kelompok Lain
 Route::get('/gusnan', [GusnanController::class, 'index'])->name('gusnan.index');
 Route::get('/gusade', [GusadeController::class, 'index'])->name('gusade.index');
