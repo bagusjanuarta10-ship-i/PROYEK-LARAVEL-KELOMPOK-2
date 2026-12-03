@@ -64,8 +64,8 @@
 <style>
     .glass-panel {
         background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
     }
     .quote-fade {
         transition: opacity 0.28s ease, transform 0.28s ease;
@@ -125,9 +125,9 @@
 <!-- Pemutar Musik Latar (Sumber dimuat via Blob agar bisa skip bebas di php artisan serve) -->
 <audio id="bgMusic" loop preload="auto"></audio>
 
-<!-- Mini Music Player: Mundur, Play/Pause, Maju, Durasi & Slider (Pojok Kiri Bawah) -->
+<!-- Mini Music Player: Mundur, Play/Pause, Maju, Durasi & Slider -->
 <div id="musicPlayerWidget"
-     class="fixed bottom-4 left-4 z-20 flex items-center gap-2 rounded-2xl border border-pink-200/90 bg-white/90 px-3 py-2 shadow-md shadow-pink-200/40 backdrop-blur-md">
+     class="fixed bottom-14 left-4 z-20 flex items-center gap-2 rounded-2xl border border-pink-200/90 bg-white/92 px-3 py-2 shadow-lg shadow-pink-200/40 backdrop-blur-md sm:bottom-4">
     <div class="flex shrink-0 items-center gap-1">
         <button type="button" onclick="skipMusic(-10)" title="Mundur 10 detik"
                 class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-pink-200 bg-pink-50/80 text-[10px] font-bold text-pink-600 transition hover:bg-pink-100 active:scale-95">
@@ -156,12 +156,12 @@
     </div>
 </div>
 
-<!-- Toast Notifikasi Melayang (Copy / Sorot) -->
+<!-- Toast Notifikasi Melayang (Copy / Sorot / Audio) -->
 <div id="toastNotice"
-     class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-pink-200 bg-white/95 px-5 py-2.5 text-xs font-bold text-pink-600 opacity-0 shadow-lg shadow-pink-200/50 backdrop-blur-md transition-all duration-300">
+     class="pointer-events-none fixed bottom-28 left-1/2 z-50 -translate-x-1/2 translate-y-4 whitespace-nowrap rounded-full border border-pink-200 bg-white/95 px-5 py-2.5 text-xs font-bold text-pink-600 opacity-0 shadow-lg shadow-pink-200/50 backdrop-blur-md transition-all duration-300 sm:bottom-20">
 </div>
 
-<main class="relative z-10 mx-auto max-w-5xl space-y-6 px-4 py-4 pb-24 sm:px-6 sm:py-6">
+<main class="relative z-10 mx-auto max-w-5xl space-y-6 px-4 py-4 pb-28 sm:px-6 sm:py-6 sm:pb-24">
 
     <!-- Top Navigation Bar Ringkas -->
     <nav class="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-full border border-white/90 px-4 py-2.5 shadow-md shadow-pink-200/30">
@@ -176,9 +176,11 @@
         </div>
 
         <div class="flex items-center gap-2">
-            <span class="hidden rounded-full border border-pink-100 bg-pink-50/90 px-3 py-1 text-[11px] font-bold text-pink-600 sm:inline-flex">
-                💖 Kelompok 2 • Laravel CRUD
-            </span>
+            <a href="#formTulis"
+               class="hidden items-center gap-1 rounded-full border border-pink-100 bg-pink-50/90 px-3 py-1.5 text-[11px] font-bold text-pink-600 transition hover:bg-pink-100 sm:inline-flex">
+                <span>✍️</span>
+                <span>Tulis Pesan</span>
+            </a>
             <a href="/"
                class="inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-white px-4 py-1.5 text-xs font-bold text-pink-600 shadow-sm transition hover:-translate-y-0.5 hover:bg-pink-50">
                 <span>🏠</span>
@@ -189,7 +191,7 @@
 
     <!-- Notifikasi Sukses / Validasi Error -->
     @if (session('success'))
-        <div id="flashAlert" class="glass-panel flex items-center justify-between rounded-2xl border border-pink-300 px-5 py-3.5 text-sm font-semibold text-pink-600 shadow-lg shadow-pink-200/40">
+        <div id="flashAlert" class="glass-panel flex items-center justify-between rounded-2xl border border-pink-300 px-5 py-3.5 text-sm font-semibold text-pink-600 shadow-lg shadow-pink-200/40 transition-opacity duration-500">
             <div class="flex items-center gap-3">
                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-pink-100 to-rose-100 text-base">💖</span>
                 <span>{{ session('success') }}</span>
@@ -212,85 +214,163 @@
         </div>
     @endif
 
-    <!-- Hero Profil & Spotlight Kata-Kata -->
-    <section class="glass-panel relative overflow-hidden rounded-[2rem] border border-white/90 p-6 shadow-xl shadow-pink-200/40 sm:p-8">
-        <!-- Ornamen Gradien Halus di Sudut -->
-        <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-pink-200/40 blur-2xl"></div>
-        <div class="pointer-events-none absolute -bottom-12 -left-12 h-36 w-36 rounded-full bg-rose-200/35 blur-2xl"></div>
+    <!-- HERO BENTO: Kiri = Profil & Spotlight, Kanan = Video Momen 9:16 -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
 
-        <div class="relative flex flex-col items-center gap-6 md:flex-row md:items-center">
-            <!-- Avatar dengan Ring Gradien -->
-            <div class="relative shrink-0">
-                <div class="rounded-full bg-gradient-to-tr from-pink-500 via-rose-400 to-fuchsia-400 p-1 shadow-lg shadow-pink-300/50">
-                    <div class="h-24 w-24 overflow-hidden rounded-full border-2 border-white bg-pink-50 sm:h-28 sm:w-28">
-                        <img src="{{ asset('rachel.jpeg') }}"
-                             alt="Foto Rachel"
-                             onerror="this.src='https://ui-avatars.com/api/?name=Rachel&background=fce7f3&color=db2777&size=256'"
-                             class="h-full w-full object-cover transition duration-500 hover:scale-105">
+        <!-- Hero Profil & Spotlight Kata-Kata -->
+        <section class="glass-panel relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-white/90 p-6 shadow-xl shadow-pink-200/40 sm:p-8 lg:col-span-8">
+            <!-- Ornamen Gradien Halus di Sudut -->
+            <div class="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-pink-200/40 blur-2xl"></div>
+            <div class="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-rose-200/35 blur-2xl"></div>
+
+            <div class="relative flex flex-col items-center gap-5 sm:flex-row sm:items-center">
+                <!-- Avatar dengan Ring Gradien -->
+                <div class="relative shrink-0">
+                    <div class="rounded-full bg-gradient-to-tr from-pink-500 via-rose-400 to-fuchsia-400 p-1 shadow-lg shadow-pink-300/50">
+                        <div class="h-24 w-24 overflow-hidden rounded-full border-2 border-white bg-pink-50 sm:h-28 sm:w-28">
+                            <img src="{{ asset('rachel.jpeg') }}"
+                                 alt="Foto Rachel"
+                                 onerror="this.src='https://ui-avatars.com/api/?name=Rachel&background=fce7f3&color=db2777&size=256'"
+                                 class="h-full w-full object-cover transition duration-500 hover:scale-105">
+                        </div>
+                    </div>
+                    <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-pink-200 bg-white px-3 py-0.5 text-[11px] font-bold text-pink-600 shadow-sm">
+                        🎀 Rachel
+                    </span>
+                </div>
+
+                <!-- Judul & Badge -->
+                <div class="w-full flex-1 text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                        <span class="inline-flex items-center gap-1 rounded-full border border-pink-200/70 bg-pink-50/90 px-3 py-1 text-xs font-bold text-pink-600">
+                            💖 Kelompok 2
+                        </span>
+                        <span class="inline-flex items-center gap-1 rounded-full border border-rose-200/70 bg-rose-50/90 px-3 py-1 text-xs font-bold text-rose-500">
+                            🌷 {{ $quotes->count() }} Koleksi
+                        </span>
+                        <span class="inline-flex items-center gap-1 rounded-full border border-amber-200/70 bg-amber-50/90 px-3 py-1 text-xs font-bold text-amber-600">
+                            ✨ {{ $quotes->pluck('kategori')->unique()->count() }} Vibe
+                        </span>
+                    </div>
+
+                    <h1 class="font-cute mt-2.5 text-2xl font-bold tracking-tight text-[#d81b60] sm:text-3xl">
+                        Ruang Kata-Kata Wisnu &amp; Rachel
+                    </h1>
+                    <p class="mt-1 text-xs leading-relaxed text-gray-500 sm:text-sm">
+                        Simpan, kelola, dan bagikan catatan penyemangat favorit dalam satu tempat penuh kenangan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kotak Spotlight Quote -->
+            <div class="relative mt-6 overflow-hidden rounded-2xl border border-pink-200/90 bg-gradient-to-r from-pink-50/90 via-white/95 to-rose-50/90 p-4 shadow-inner sm:p-5">
+                <span class="pointer-events-none absolute -top-2 left-3 select-none font-serif text-5xl leading-none text-pink-200/80">“</span>
+
+                <div class="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div class="min-w-0 flex-1 pl-4 text-left">
+                        <p id="moodQuote" class="quote-fade text-sm font-bold leading-relaxed text-pink-700 sm:text-[15px]">
+                            ✨ {{ $firstQuote->kata_kata ?? 'Semoga harimu semanis permen kapas hari ini, Rachel!' }} ✨
+                        </p>
+                        <p id="moodMeta" class="mt-1.5 text-[11px] font-semibold text-pink-400">
+                            @if ($firstQuote)
+                                — {{ $firstQuote->pengirim }} • {{ $firstQuote->kategori }}
+                            @else
+                                — Wisnu • Penyemangat Harian
+                            @endif
+                        </p>
+                    </div>
+
+                    <div class="flex shrink-0 items-center justify-center gap-2 sm:flex-col sm:items-stretch lg:flex-row lg:items-center">
+                        <button type="button" onclick="salinSpotlight(this)"
+                                class="cursor-pointer rounded-full border border-pink-200 bg-white px-3.5 py-2 text-xs font-bold text-pink-600 shadow-sm transition hover:bg-pink-50 active:scale-95">
+                            📋 Salin
+                        </button>
+                        <button type="button" onclick="acakSemangat(event)"
+                                class="btn-pink cursor-pointer rounded-full px-4 py-2 text-xs font-bold text-white transition active:scale-95">
+                            🌹 Kirim Semangat
+                        </button>
                     </div>
                 </div>
-                <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-pink-200 bg-white px-3 py-0.5 text-[11px] font-bold text-pink-600 shadow-sm">
-                    🎀 Rachel
+            </div>
+
+            <!-- Statistik Ringkas Kategori -->
+            <div class="relative mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                @foreach ($categoryStyles as $catName => $style)
+                    <div class="flex items-center justify-between rounded-xl border border-pink-100/90 bg-white/75 px-3 py-2 shadow-sm">
+                        <span class="flex items-center gap-1.5 text-xs font-bold text-gray-600">
+                            <span>{{ $style['emoji'] }}</span>
+                            <span class="truncate">{{ $catName }}</span>
+                        </span>
+                        <span class="rounded-full bg-pink-50 px-2 py-0.5 text-[11px] font-bold text-pink-600">
+                            {{ $quotes->where('kategori', $catName)->count() }}
+                        </span>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
+        <!-- KARTU VIDEO MOMEN SPESIAL (RASIO 9:16) -->
+        <section id="videoCardWidget"
+                 class="glass-panel flex flex-col items-center justify-between rounded-[2rem] border border-white/90 p-5 shadow-xl shadow-pink-200/40 lg:col-span-4">
+            <div class="mb-3 flex w-full items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pink-100 text-sm">🎬</span>
+                    <div class="leading-tight">
+                        <h2 class="font-cute text-sm font-bold text-[#d81b60]">Video Momen</h2>
+                        <p class="text-[10px] font-semibold text-gray-400">Rasio Vertikal 9:16</p>
+                    </div>
+                </div>
+                <span class="rounded-full border border-pink-200 bg-pink-50 px-2.5 py-0.5 text-[10px] font-bold text-pink-600">
+                    9:16
                 </span>
             </div>
 
-            <!-- Info & Kotak Spotlight -->
-            <div class="w-full flex-1 text-center md:text-left">
-                <div class="flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                    <span class="inline-flex items-center gap-1 rounded-full border border-pink-200/70 bg-pink-50/90 px-3 py-1 text-xs font-bold text-pink-600">
-                        🌷 {{ $quotes->count() }} Koleksi Tersimpan
-                    </span>
-                    <span class="inline-flex items-center gap-1 rounded-full border border-rose-200/70 bg-rose-50/90 px-3 py-1 text-xs font-bold text-rose-500">
-                        ✨ {{ $quotes->pluck('kategori')->unique()->count() }} Vibe Aktif
-                    </span>
-                </div>
+            <!-- Bingkai Video 9:16 -->
+            <div class="relative w-full max-w-[230px] overflow-hidden rounded-[1.5rem] border-4 border-white bg-pink-100 shadow-lg shadow-pink-300/40 sm:max-w-[250px] lg:max-w-[215px]">
+                <div class="relative aspect-[9/16] w-full bg-gradient-to-b from-pink-200 via-rose-100 to-pink-200">
+                    <video id="momentVideo"
+                           class="h-full w-full object-cover"
+                           poster="{{ asset('rachel.jpeg') }}"
+                           playsinline
+                           loop
+                           muted
+                           controls
+                           preload="metadata">
+                        <source src="{{ asset('video.mov') }}">
+                    </video>
 
-                <h1 class="font-cute mt-2.5 text-2xl font-bold tracking-tight text-[#d81b60] sm:text-3xl">
-                    Ruang Kata-Kata Wisnu &amp; Rachel
-                </h1>
-                <p class="mt-1 text-xs text-gray-500 sm:text-sm">
-                    Simpan, kelola, dan bagikan catatan penyemangat favorit dalam satu tempat.
-                </p>
-
-                <!-- Kotak Spotlight Quote -->
-                <div class="relative mt-4 overflow-hidden rounded-2xl border border-pink-200/90 bg-gradient-to-r from-pink-50/90 via-white/90 to-rose-50/90 p-4 shadow-inner">
-                    <span class="pointer-events-none absolute -top-2 left-3 font-serif text-5xl leading-none text-pink-200/80 select-none">“</span>
-
-                    <div class="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                        <div class="min-w-0 flex-1 pl-4 text-left">
-                            <p id="moodQuote" class="quote-fade text-sm font-bold leading-relaxed text-pink-700 sm:text-[15px]">
-                                ✨ {{ $firstQuote->kata_kata ?? 'Semoga harimu semanis permen kapas hari ini, Rachel!' }} ✨
-                            </p>
-                            <p id="moodMeta" class="mt-1 text-[11px] font-semibold text-pink-400">
-                                @if ($firstQuote)
-                                    — {{ $firstQuote->pengirim }} • {{ $firstQuote->kategori }}
-                                @else
-                                    — Wisnu • Penyemangat Harian
-                                @endif
-                            </p>
-                        </div>
-
-                        <div class="flex shrink-0 items-center justify-center gap-2 sm:justify-end">
-                            <button type="button" onclick="salinSpotlight(this)"
-                                    class="cursor-pointer rounded-full border border-pink-200 bg-white px-3.5 py-2 text-xs font-bold text-pink-600 shadow-sm transition hover:bg-pink-50 active:scale-95">
-                                📋 Salin
-                            </button>
-                            <button type="button" onclick="acakSemangat(event)"
-                                    class="btn-pink cursor-pointer rounded-full px-4 py-2 text-xs font-bold text-white transition active:scale-95">
-                                🌹 Kirim Semangat
-                            </button>
-                        </div>
+                    <!-- Fallback jika file public/video.mp4 belum tersedia -->
+                    <div id="videoFallback"
+                         class="absolute inset-0 hidden flex-col items-center justify-center bg-gradient-to-br from-pink-100/95 via-rose-50/95 to-pink-200/95 p-4 text-center">
+                        <span class="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl shadow-sm">🎥</span>
+                        <p class="font-cute text-xs font-bold text-pink-600">Video Belum Dipasang</p>
+                        <p class="mt-1 text-[10px] leading-relaxed text-gray-500">
+                            Simpan video vertikal 9:16 kamu di folder <code class="rounded bg-white px-1 py-0.5 font-bold text-pink-600">public/video.mp4</code>
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+
+            <!-- Kontrol Cepat Video -->
+            <div class="mt-3 flex w-full max-w-[250px] items-center justify-center gap-2 lg:max-w-full">
+                <button type="button" id="videoPlayBtn" onclick="toggleMomentVideo()"
+                        class="btn-pink flex-1 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold text-white transition active:scale-95">
+                    ▶️ Putar Video
+                </button>
+                <button type="button" id="videoMuteBtn" onclick="toggleMomentVideoMute()" title="Suara Video"
+                        class="cursor-pointer rounded-full border border-pink-200 bg-white px-3 py-1.5 text-xs font-bold text-pink-600 shadow-sm transition hover:bg-pink-50 active:scale-95">
+                    🔇 Bisu
+                </button>
+            </div>
+        </section>
+
+    </div>
 
     <!-- Grid Utama CRUD: Kiri = CREATE, Kanan = READ / UPDATE / DELETE -->
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
 
         <!-- KOLOM KIRI: FORM TAMBAH DATA (CREATE) -->
-        <section class="glass-panel rounded-[2rem] border border-white/90 p-6 shadow-lg shadow-pink-200/35 lg:sticky lg:top-6 lg:col-span-5">
+        <section id="formTulis" class="glass-panel rounded-[2rem] border border-white/90 p-6 shadow-lg shadow-pink-200/35 lg:sticky lg:top-6 lg:col-span-5">
             <div class="mb-4 flex items-center justify-between border-b border-pink-100 pb-3.5">
                 <div class="flex items-center gap-2.5">
                     <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-pink-100/80 text-lg">💌</span>
@@ -415,7 +495,7 @@
                 </button>
                 @foreach ($categoryStyles as $catName => $style)
                     @php $countByCat = $quotes->where('kategori', $catName)->count(); @endphp
-                    <button type="button" onclick="setCategoryFilter('{{ $catName }}', this)"
+                    <button type="button" onclick="setCategoryFilter(@js($catName), this)"
                             class="filter-btn cursor-pointer rounded-full border border-pink-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-bold text-gray-600 transition hover:border-pink-300 hover:bg-pink-50">
                         {{ $style['emoji'] }} {{ $catName }} ({{ $countByCat }})
                     </button>
@@ -437,7 +517,7 @@
                              data-id="{{ $quote->id }}"
                              data-timestamp="{{ $quote->created_at->timestamp }}"
                              data-category="{{ $quote->kategori }}"
-                             data-search="{{ strtolower($quote->pengirim . ' ' . $quote->kata_kata . ' ' . $quote->kategori) }}">
+                             data-search="{{ mb_strtolower($quote->pengirim . ' ' . $quote->kata_kata . ' ' . $quote->kategori) }}">
 
                         <!-- Header Kartu -->
                         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -653,7 +733,7 @@
         if (bgSlides.length > 1) {
             bgSlideTimer = setInterval(() => {
                 goToBgSlide(currentBgIndex + 1);
-            }, 5000); // Berganti otomatis setiap 5 detik
+            }, 5000);
         }
     }
 
@@ -666,7 +746,6 @@
     const musicDuration = document.getElementById('musicDuration');
     const musicSeek = document.getElementById('musicSeek');
 
-    let isMusicPlaying = false;
     let isSeeking = false;
     let audioReadyPromise = null;
 
@@ -689,6 +768,19 @@
         }
         if (musicSeek && bgMusic && isFinite(bgMusic.duration) && bgMusic.duration > 0) {
             musicSeek.value = (seconds / bgMusic.duration) * 100;
+        }
+    }
+
+    function updateMusicUI(playing) {
+        if (!musicIcon || !musicLabel) return;
+        if (playing) {
+            musicIcon.textContent = '💿';
+            musicIcon.classList.add('animate-spin');
+            musicLabel.textContent = 'Sedang Diputar';
+        } else {
+            musicIcon.textContent = '🎵';
+            musicIcon.classList.remove('animate-spin');
+            musicLabel.textContent = 'Putar Lagu';
         }
     }
 
@@ -729,8 +821,11 @@
     }
 
     if (bgMusic) {
-        bgMusic.volume = 0.4; // Volume awal 40%
+        bgMusic.volume = 0.4;
 
+        // Sinkronisasi UI otomatis dengan status asli elemen <audio>
+        bgMusic.addEventListener('play', () => updateMusicUI(true));
+        bgMusic.addEventListener('pause', () => updateMusicUI(false));
         bgMusic.addEventListener('loadedmetadata', syncMusicDuration);
         bgMusic.addEventListener('durationchange', syncMusicDuration);
 
@@ -741,6 +836,10 @@
     }
 
     if (musicSeek && bgMusic) {
+        ['pointerdown', 'mousedown', 'touchstart'].forEach(evt => {
+            musicSeek.addEventListener(evt, () => { isSeeking = true; });
+        });
+
         musicSeek.addEventListener('input', () => {
             isSeeking = true;
             if (isFinite(bgMusic.duration) && bgMusic.duration > 0) {
@@ -754,7 +853,8 @@
         musicSeek.addEventListener('change', async () => {
             await prepareAudio();
             if (isFinite(bgMusic.duration) && bgMusic.duration > 0) {
-                const targetTime = (parseFloat(musicSeek.value) / 100) * bgMusic.duration;
+                const maxSafe = Math.max(0, bgMusic.duration - 0.1);
+                const targetTime = Math.min((parseFloat(musicSeek.value) / 100) * bgMusic.duration, maxSafe);
                 bgMusic.currentTime = targetTime;
                 syncSeekUI(targetTime);
             }
@@ -763,7 +863,7 @@
 
         ['pointerup', 'mouseup', 'touchend'].forEach(evt => {
             musicSeek.addEventListener(evt, () => {
-                setTimeout(() => { isSeeking = false; }, 120);
+                setTimeout(() => { isSeeking = false; }, 180);
             });
         });
     }
@@ -773,36 +873,20 @@
         await prepareAudio();
         if (!isFinite(bgMusic.duration) || bgMusic.duration <= 0) return;
 
-        const targetTime = Math.min(Math.max(bgMusic.currentTime + deltaSeconds, 0), bgMusic.duration);
+        const maxSafe = Math.max(0, bgMusic.duration - 0.1);
+        const targetTime = Math.min(Math.max(bgMusic.currentTime + deltaSeconds, 0), maxSafe);
         bgMusic.currentTime = targetTime;
         syncSeekUI(targetTime);
     }
 
-    function updateMusicUI(playing) {
-        isMusicPlaying = playing;
-        if (!musicIcon || !musicLabel) return;
-
-        if (playing) {
-            musicIcon.textContent = '💿';
-            musicIcon.classList.add('animate-spin');
-            musicLabel.textContent = 'Sedang Diputar';
-        } else {
-            musicIcon.textContent = '🎵';
-            musicIcon.classList.remove('animate-spin');
-            musicLabel.textContent = 'Putar Lagu';
-        }
-    }
-
     async function tryStartMusic() {
-        if (!bgMusic || isMusicPlaying) return;
+        if (!bgMusic || !bgMusic.paused) return;
         await prepareAudio();
-        bgMusic.play()
-            .then(() => updateMusicUI(true))
-            .catch(() => updateMusicUI(false));
+        bgMusic.play().catch(() => updateMusicUI(false));
     }
 
     function handleFirstInteraction(e) {
-        if (e.target.closest('#musicPlayerWidget')) return;
+        if (e.target.closest('#musicPlayerWidget') || e.target.closest('#videoCardWidget')) return;
         tryStartMusic();
         document.removeEventListener('click', handleFirstInteraction);
         document.removeEventListener('touchstart', handleFirstInteraction);
@@ -815,13 +899,76 @@
 
         await prepareAudio();
         if (bgMusic.paused) {
-            bgMusic.play()
-                .then(() => updateMusicUI(true))
-                .catch(() => showToast('⚠️ File public/lagu.mp3 belum ditemukan.'));
+            bgMusic.play().catch(() => showToast('⚠️ File public/lagu.mp3 belum ditemukan.'));
         } else {
             bgMusic.pause();
-            updateMusicUI(false);
         }
+    }
+
+    // === KONTROL VIDEO MOMEN 9:16 ===
+    const momentVideo = document.getElementById('momentVideo');
+    const videoFallback = document.getElementById('videoFallback');
+    const videoPlayBtn = document.getElementById('videoPlayBtn');
+    const videoMuteBtn = document.getElementById('videoMuteBtn');
+
+    function syncVideoControls() {
+        if (!momentVideo) return;
+        if (videoPlayBtn) {
+            videoPlayBtn.textContent = momentVideo.paused ? '▶️ Putar Video' : '⏸️ Jeda Video';
+        }
+        if (videoMuteBtn) {
+            videoMuteBtn.textContent = momentVideo.muted ? '🔇 Bisu' : '🔊 Suara';
+        }
+    }
+
+    function pauseMusicIfVideoHasSound() {
+        if (momentVideo && !momentVideo.paused && !momentVideo.muted && bgMusic && !bgMusic.paused) {
+            bgMusic.pause();
+            showToast('🎬 Musik latar dijeda agar suara video jelas');
+        }
+    }
+
+    if (momentVideo) {
+        const videoSource = momentVideo.querySelector('source');
+        const showFallback = () => {
+            if (videoFallback) {
+                videoFallback.classList.remove('hidden');
+                videoFallback.classList.add('flex');
+            }
+            if (videoPlayBtn) videoPlayBtn.disabled = true;
+            if (videoMuteBtn) videoMuteBtn.disabled = true;
+        };
+
+        momentVideo.addEventListener('error', showFallback);
+        if (videoSource) {
+            videoSource.addEventListener('error', showFallback);
+        }
+
+        momentVideo.addEventListener('play', () => {
+            syncVideoControls();
+            pauseMusicIfVideoHasSound();
+        });
+        momentVideo.addEventListener('pause', syncVideoControls);
+        momentVideo.addEventListener('volumechange', () => {
+            syncVideoControls();
+            pauseMusicIfVideoHasSound();
+        });
+    }
+
+    function toggleMomentVideo() {
+        if (!momentVideo) return;
+        if (momentVideo.paused) {
+            momentVideo.play().catch(() => showToast('⚠️ File public/video.mp4 belum ditemukan.'));
+        } else {
+            momentVideo.pause();
+        }
+    }
+
+    function toggleMomentVideoMute() {
+        if (!momentVideo) return;
+        momentVideo.muted = !momentVideo.muted;
+        syncVideoControls();
+        pauseMusicIfVideoHasSound();
     }
 
     // === DATA & CRUD INTERAKSI ===
@@ -854,6 +1001,16 @@
         updateCharCount('createKata', 'createCharCount');
         setDynamicGreeting();
         restartBgTimer();
+        syncVideoControls();
+
+        // Hilangkan notifikasi flash otomatis setelah 4,5 detik
+        const flashAlert = document.getElementById('flashAlert');
+        if (flashAlert) {
+            setTimeout(() => {
+                flashAlert.classList.add('opacity-0');
+                setTimeout(() => flashAlert.remove(), 500);
+            }, 4500);
+        }
 
         // Preload audio sebagai Blob, lalu coba putar otomatis atau pada interaksi pertama
         prepareAudio().then(() => {
@@ -885,7 +1042,7 @@
         toastTimer = setTimeout(() => {
             toast.classList.remove('opacity-100', 'translate-y-0');
             toast.classList.add('opacity-0', 'translate-y-4');
-        }, 2000);
+        }, 2200);
     }
 
     function spawnHearts(event) {
@@ -952,6 +1109,8 @@
     function sorotKeAtas(id) {
         const item = quotesData[id];
         if (!item) return;
+        const idx = allItems.findIndex(q => q.id === id);
+        if (idx !== -1) lastIndex = idx;
         renderSpotlight(item);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         showToast('✨ Ditampilkan di kotak Spotlight!');
@@ -969,11 +1128,33 @@
     }
 
     function copyToClipboard(text, btn, defaultLabel) {
-        navigator.clipboard.writeText(text).then(() => {
+        const onSuccess = () => {
             btn.textContent = '✓ Tersalin';
             showToast('📋 Kata-kata berhasil disalin!');
             setTimeout(() => { btn.textContent = defaultLabel; }, 1500);
-        });
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+            fallbackCopy(text, onSuccess);
+        }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+            document.execCommand('copy');
+            onSuccess();
+        } catch (err) {
+            showToast('⚠️ Gagal menyalin teks');
+        }
+        document.body.removeChild(temp);
     }
 
     // Filter Kategori, Pencarian, & Urutan (READ)
@@ -1064,14 +1245,18 @@
 
     function openModal(modalId) {
         const modal = document.getElementById(modalId);
+        if (!modal) return;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
     }
 
     function closeModal(modalId) {
         const modal = document.getElementById(modalId);
+        if (!modal) return;
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
     }
 
     function handleBackdropClick(event, modalId) {
